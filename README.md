@@ -9,6 +9,41 @@
 - `demo/`: 카드 6장 데모(복습 흐름·통계)
 - 분석 기록: `docs/rea/ts-fsrs-analysis.md` (ts-fsrs, MIT. 코드는 옮기지 않고 공식으로 새로 작성)
 
+<!-- code-structure:begin -->
+## 코드 구조
+
+![memory-review-engine · 코드 구조](./docs/code-structure.svg)
+
+[원본 SVG](./docs/code-structure.svg) · [분석 기준 `7903063ff4`](https://github.com/33modeling/memory-review-engine/tree/7903063ff409860ca9708f0bc26b7ea11cd008c0)
+
+<details>
+<summary>그림에 표시한 경로와 근거</summary>
+
+- [`src/index.js`](https://github.com/33modeling/memory-review-engine/blob/7903063ff409860ca9708f0bc26b7ea11cd008c0/src/index.js)
+  - [L1](https://github.com/33modeling/memory-review-engine/blob/7903063ff409860ca9708f0bc26b7ea11cd008c0/src/index.js#L1) 가져옴 → [`src/fsrs.js`](https://github.com/33modeling/memory-review-engine/blob/7903063ff409860ca9708f0bc26b7ea11cd008c0/src/fsrs.js)
+  - [L2](https://github.com/33modeling/memory-review-engine/blob/7903063ff409860ca9708f0bc26b7ea11cd008c0/src/index.js#L2) 가져옴 → [`src/store.js`](https://github.com/33modeling/memory-review-engine/blob/7903063ff409860ca9708f0bc26b7ea11cd008c0/src/store.js)
+- [`demo/index.html`](https://github.com/33modeling/memory-review-engine/blob/7903063ff409860ca9708f0bc26b7ea11cd008c0/demo/index.html)
+  - [L9](https://github.com/33modeling/memory-review-engine/blob/7903063ff409860ca9708f0bc26b7ea11cd008c0/demo/index.html#L9) 스타일 적용 → [`demo/styles.css`](https://github.com/33modeling/memory-review-engine/blob/7903063ff409860ca9708f0bc26b7ea11cd008c0/demo/styles.css)
+  - [L67](https://github.com/33modeling/memory-review-engine/blob/7903063ff409860ca9708f0bc26b7ea11cd008c0/demo/index.html#L67) 불러옴 → [`demo/app.js`](https://github.com/33modeling/memory-review-engine/blob/7903063ff409860ca9708f0bc26b7ea11cd008c0/demo/app.js)
+- [`src/store.js`](https://github.com/33modeling/memory-review-engine/blob/7903063ff409860ca9708f0bc26b7ea11cd008c0/src/store.js)
+  - [L2](https://github.com/33modeling/memory-review-engine/blob/7903063ff409860ca9708f0bc26b7ea11cd008c0/src/store.js#L2) 가져옴 → [`src/fsrs.js`](https://github.com/33modeling/memory-review-engine/blob/7903063ff409860ca9708f0bc26b7ea11cd008c0/src/fsrs.js)
+- [`src/store.js:26`](https://github.com/33modeling/memory-review-engine/blob/7903063ff409860ca9708f0bc26b7ea11cd008c0/src/store.js#L26) · [`createReviewStore`](https://github.com/33modeling/memory-review-engine/blob/7903063ff409860ca9708f0bc26b7ea11cd008c0/src/store.js#L26)
+  - [L28](https://github.com/33modeling/memory-review-engine/blob/7903063ff409860ca9708f0bc26b7ea11cd008c0/src/store.js#L28) 호출식 → [`pickStorage`](https://github.com/33modeling/memory-review-engine/blob/7903063ff409860ca9708f0bc26b7ea11cd008c0/src/store.js#L11)
+  - [L30](https://github.com/33modeling/memory-review-engine/blob/7903063ff409860ca9708f0bc26b7ea11cd008c0/src/store.js#L30) 호출식 → [`load`](https://github.com/33modeling/memory-review-engine/blob/7903063ff409860ca9708f0bc26b7ea11cd008c0/src/store.js#L33)
+  - [L93](https://github.com/33modeling/memory-review-engine/blob/7903063ff409860ca9708f0bc26b7ea11cd008c0/src/store.js#L93) 호출식 → [`sync`](https://github.com/33modeling/memory-review-engine/blob/7903063ff409860ca9708f0bc26b7ea11cd008c0/src/store.js#L48)
+
+같이 읽을 테스트
+
+- [`test/store.test.js:3`](https://github.com/33modeling/memory-review-engine/blob/7903063ff409860ca9708f0bc26b7ea11cd008c0/test/store.test.js#L3) → [`src/store.js`](https://github.com/33modeling/memory-review-engine/blob/7903063ff409860ca9708f0bc26b7ea11cd008c0/src/store.js)
+- [`test/fsrs.test.js:7`](https://github.com/33modeling/memory-review-engine/blob/7903063ff409860ca9708f0bc26b7ea11cd008c0/test/fsrs.test.js#L7) → [`src/fsrs.js`](https://github.com/33modeling/memory-review-engine/blob/7903063ff409860ca9708f0bc26b7ea11cd008c0/src/fsrs.js)
+
+[docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) · [AGENTS.md](./AGENTS.md)
+
+표시한 버전에서 확인한 경로만 발췌했습니다. 실행 순서와 조건별 분기는 해당 줄에서 확인하세요.
+
+</details>
+<!-- code-structure:end -->
+
 ## 기존 랩에 붙이기
 
 `dist/memory-review.js` 를 랩에 복사하고, 스크립트 한 줄과 카드 id 목록을 넘깁니다.
