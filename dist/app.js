@@ -64,6 +64,7 @@
   }
 
   function render() {
+    $('undo-grade').disabled = !review.canUndoGrade();
     var d = new Date(now());
     $('clock').textContent = (offset ? '데모 시각 ' : '') + (d.getMonth() + 1) + '월 ' + d.getDate() + '일';
     var s = review.stats(now());
@@ -100,6 +101,12 @@
     });
   }
 
+  $('undo-grade').addEventListener('click', function () {
+    var ok = review.undoGrade();
+    $('undo-message').textContent = ok ? '직전 평가를 취소했습니다.' : '저장된 기록을 확인하세요. 취소하지 못했습니다.';
+    if (ok) next();
+    else render();
+  });
   $('show').addEventListener('click', function () {
     $('back').hidden = false; $('show').hidden = true; $('grades').hidden = false;
     $('grades').querySelector('.good').focus();
@@ -107,6 +114,7 @@
   $('grades').addEventListener('click', function (e) {
     var b = e.target.closest('button');
     if (!b || !current) return;
+    $('undo-message').textContent = '';
     review.grade(current.id, Number(b.getAttribute('data-g')), now());
     next();
   });

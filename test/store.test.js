@@ -74,3 +74,36 @@ test('통계·초기화·내보내기/가져오기', () => {
   assert.equal(a.stats(T0).new, 2);
   assert.equal(a.logs().length, 0);
 });
+
+test('undo restores the previous card and a capped log, once, with persistence', () => {
+  const storage = fakeStorage();
+  const s = createReviewStore({ ids: ['a','b'], storage, keepLogs: 1, now: T0 });
+  s.grade('a', 'Good', T0);
+  const original = s.export();
+  s.grade('b', 'Easy', T0 + 500);
+  let updates = 0;
+  s.subscribe(() => updates++);
+  assert.equal(s.canUndoGrade(),true);
+  assert.equal(s.undoGrade(),true);
+  assert.equal(s.export(), original);
+  assert.equal(storage.getItem(s.key),original);
+  assert.equal(s.undoGrade(),false);
+  assert.equal(updates,1);
+});
+
+test('undo does not replace newer storage or mark a failed write as successful', () => {
+  const storage = fakeStorage();
+  const s = createReviewStore({ ids: ['a'], storage, now: T0 });
+  s.grade('a', 'Good', T0);
+  const original=s.export();
+  storage.setItem(s.key,'other');
+  assert.equal(s.undoGrade(),false);
+  assert.equal(storage.getItem(s.key),'other');
+  storage.setItem(s.key,original);
+  storage.setItem=()=>{ throw Error('quota'); };
+  assert.equal(s.undoGrade(),false);
+  assert.equal(s.export(),original);
+  s.reset('a',T0);
+  assert.equal(s.undoGrade(),false);
+  for(const cards of [null,[]]) assert.throws(()=>s.import({v:1,cards}));
+});

@@ -28,6 +28,8 @@ export function createReviewStore({ deck = 'default', ids = [], storage, schedul
   const store = pickStorage(storage);
   const fsrs = scheduler || createScheduler(schedulerOptions);
   let data = load();
+  // Session-only checkpoint. Keep at most the last grade and its evicted logs.
+  let undo = null;
   const listeners = new Set();
 
   function load() {
@@ -47,6 +49,7 @@ export function createReviewStore({ deck = 'default', ids = [], storage, schedul
   let active = new Set();
   function sync(list, at) {
     const t = toMs(at);
+    undo = null;
     active = new Set(list.map(String));
     let added = 0;
     for (const id of active) if (!data.cards[id]) { data.cards[id] = createCard(id, t); added++; }
@@ -67,23 +70,45 @@ export function createReviewStore({ deck = 'default', ids = [], storage, schedul
       const card = api.get(id);
       if (!card) throw new Error(`없는 카드: ${id}`);
       const { card: next, log } = fsrs.review(card, rating, toMs(at));
+      undo = { id: next.id, previous: { ...card }, logs: data.logs.slice() };
       data.cards[next.id] = next;
       data.logs.push({ id: next.id, ...log });
       if (data.logs.length > keepLogs) data.logs.splice(0, data.logs.length - keepLogs);
+      undo.after = JSON.stringify(data);
       save();
       return next;
+    },
+    canUndoGrade() {
+      if (!undo) return false;
+      try {
+        return JSON.stringify(data) === undo.after && store.getItem(key) === undo.after;
+      } catch { return false; }
+    },
+    undoGrade() {
+      if (!api.canUndoGrade()) return false;
+      const restored = {
+        ...data, cards: { ...data.cards, [undo.id]: undo.previous }, logs: undo.logs,
+      };
+      // Avoid moving the in-memory scheduler back if persistence fails.
+      try { store.setItem(key, JSON.stringify(restored)); } catch { return false; }
+      data = restored;
+      undo = null;
+      listeners.forEach((fn) => { try { fn(api); } catch { /* subscriber */ } });
+      return true;
     },
     retrievability: (id, at) => fsrs.retrievability(api.get(id), toMs(at)),
     stats: (at, opts) => fsrs.stats(all(), toMs(at), opts),
     logs: () => data.logs.slice(),
     reset(id, at) {
+      undo = null;
       if (id == null) { data = { v: VERSION, cards: {}, logs: [] }; sync([...active], at); save(); return; }
       if (data.cards[id]) { data.cards[id] = createCard(id, toMs(at)); save(); }
     },
     export: () => JSON.stringify(data),
     import(json) {
       const parsed = typeof json === 'string' ? JSON.parse(json) : json;
-      if (!parsed || parsed.v !== VERSION || typeof parsed.cards !== 'object') throw new Error('모르는 형식');
+      if (!parsed || parsed.v !== VERSION || !parsed.cards || Array.isArray(parsed.cards) || typeof parsed.cards !== 'object') throw new Error('모르는 형식');
+      undo = null;
       data = { v: VERSION, cards: parsed.cards, logs: Array.isArray(parsed.logs) ? parsed.logs : [] };
       save();
     },
