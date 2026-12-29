@@ -42,3 +42,20 @@ npm run build  # node scripts/build.mjs
 3. 커밋하고 push한 뒤 `git ls-remote origin HEAD`가 내 커밋과 같은지 확인했다.
 4. 보고에 바뀐 점, 실행한 명령과 결과, 하지 못한 확인을 적었다.
 <!-- repo-navigation:end -->
+
+<!-- local-model:begin -->
+## 로컬 모델에 맡겨 볼 일
+
+새 PC에서 Muse Glimmer 30B나 Qwen4-35B-A3B 같은 로컬 모델로 작업할 때 이 목록에서 고른다. 두 모델은 글과 이미지를 읽고 글만 쓴다. 이 저장소에서 돌려 본 기록은 아직 없으니(2026-12-29) 한 번에 한 가지만 맡기고, 위 규칙과 검사로 결과를 확인한다.
+
+- `src/fsrs.js`의 `learningStepMinutes`에서 단계가 하나이거나 없을 때 평가별 다음 시각을 `test/fsrs.test.js`에 시험으로 추가
+- `src/store.js`의 저장 내용이 깨졌거나 카드 목록이 바뀐 경우의 처리 버그 찾기와 `test/store.test.js` 보강
+- `README.md`의 `attach` 설정 이름을 `src/fsrs.js`의 `DEFAULT_OPTIONS`와 대조해 빠지거나 다른 설명 고치기
+- 데모 화면 캡처를 읽고 다음 복습 시각과 7일 예보가 겹치거나 잘린 곳을 찾아 `demo/styles.css` 수정
+
+로컬 모델만으로 안 되는 일:
+
+- 실제 브라우저에서 저장 차단·여러 탭 동작 확인
+- FSRS-6 공식과 기대값의 원문 확인
+- 오래 쓴 복습 기록으로 하는 기억 효과 측정
+<!-- local-model:end -->
