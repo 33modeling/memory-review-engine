@@ -10,34 +10,34 @@
 - 분석 기록: `docs/rea/ts-fsrs-analysis.md` (ts-fsrs, MIT. 코드는 옮기지 않고 공식으로 새로 작성)
 
 <!-- code-structure:begin -->
-## 코드 구조
+## 아키텍처
 
 [**데이터 흐름 · 변경 영향 · 테스트 · 유지보수 보기 →**](./docs/code-atlas.md)
 
-![memory-review-engine · 코드 구조](./docs/code-structure.svg)
+![memory-review-engine · 아키텍처](./docs/code-structure.svg)
 
-[원본 SVG](./docs/code-structure.svg) · [분석 기준 `b112393b1b`](https://github.com/33modeling/memory-review-engine/tree/b112393b1bcc61421ef21b2eee71119602784358)
+[원본 SVG](./docs/code-structure.svg) · [분석 기준 `0db1191d81`](https://github.com/33modeling/memory-review-engine/tree/0db1191d812c06ed7737795b50d6174d68a6a702)
 
 <details>
 <summary>그림에 표시한 경로와 근거</summary>
 
-- [`src/index.js`](https://github.com/33modeling/memory-review-engine/blob/b112393b1bcc61421ef21b2eee71119602784358/src/index.js)
-  - [L1](https://github.com/33modeling/memory-review-engine/blob/b112393b1bcc61421ef21b2eee71119602784358/src/index.js#L1) 가져옴 → [`src/fsrs.js`](https://github.com/33modeling/memory-review-engine/blob/b112393b1bcc61421ef21b2eee71119602784358/src/fsrs.js)
-  - [L2](https://github.com/33modeling/memory-review-engine/blob/b112393b1bcc61421ef21b2eee71119602784358/src/index.js#L2) 가져옴 → [`src/store.js`](https://github.com/33modeling/memory-review-engine/blob/b112393b1bcc61421ef21b2eee71119602784358/src/store.js)
-- [`demo/index.html`](https://github.com/33modeling/memory-review-engine/blob/b112393b1bcc61421ef21b2eee71119602784358/demo/index.html)
-  - [L9](https://github.com/33modeling/memory-review-engine/blob/b112393b1bcc61421ef21b2eee71119602784358/demo/index.html#L9) 스타일 적용 → [`demo/styles.css`](https://github.com/33modeling/memory-review-engine/blob/b112393b1bcc61421ef21b2eee71119602784358/demo/styles.css)
-  - [L67](https://github.com/33modeling/memory-review-engine/blob/b112393b1bcc61421ef21b2eee71119602784358/demo/index.html#L67) 불러옴 → [`demo/app.js`](https://github.com/33modeling/memory-review-engine/blob/b112393b1bcc61421ef21b2eee71119602784358/demo/app.js)
-- [`src/store.js`](https://github.com/33modeling/memory-review-engine/blob/b112393b1bcc61421ef21b2eee71119602784358/src/store.js)
-  - [L2](https://github.com/33modeling/memory-review-engine/blob/b112393b1bcc61421ef21b2eee71119602784358/src/store.js#L2) 가져옴 → [`src/fsrs.js`](https://github.com/33modeling/memory-review-engine/blob/b112393b1bcc61421ef21b2eee71119602784358/src/fsrs.js)
-- [`src/store.js:26`](https://github.com/33modeling/memory-review-engine/blob/b112393b1bcc61421ef21b2eee71119602784358/src/store.js#L26) · [`createReviewStore`](https://github.com/33modeling/memory-review-engine/blob/b112393b1bcc61421ef21b2eee71119602784358/src/store.js#L26)
-  - [L28](https://github.com/33modeling/memory-review-engine/blob/b112393b1bcc61421ef21b2eee71119602784358/src/store.js#L28) 호출식 → [`pickStorage`](https://github.com/33modeling/memory-review-engine/blob/b112393b1bcc61421ef21b2eee71119602784358/src/store.js#L11)
-  - [L30](https://github.com/33modeling/memory-review-engine/blob/b112393b1bcc61421ef21b2eee71119602784358/src/store.js#L30) 호출식 → [`load`](https://github.com/33modeling/memory-review-engine/blob/b112393b1bcc61421ef21b2eee71119602784358/src/store.js#L33)
-  - [L93](https://github.com/33modeling/memory-review-engine/blob/b112393b1bcc61421ef21b2eee71119602784358/src/store.js#L93) 호출식 → [`sync`](https://github.com/33modeling/memory-review-engine/blob/b112393b1bcc61421ef21b2eee71119602784358/src/store.js#L48)
+- [`src/index.js`](https://github.com/33modeling/memory-review-engine/blob/0db1191d812c06ed7737795b50d6174d68a6a702/src/index.js)
+  - [L1](https://github.com/33modeling/memory-review-engine/blob/0db1191d812c06ed7737795b50d6174d68a6a702/src/index.js#L1) 가져옴 → [`src/fsrs.js`](https://github.com/33modeling/memory-review-engine/blob/0db1191d812c06ed7737795b50d6174d68a6a702/src/fsrs.js)
+  - [L2](https://github.com/33modeling/memory-review-engine/blob/0db1191d812c06ed7737795b50d6174d68a6a702/src/index.js#L2) 가져옴 → [`src/store.js`](https://github.com/33modeling/memory-review-engine/blob/0db1191d812c06ed7737795b50d6174d68a6a702/src/store.js)
+- [`demo/index.html`](https://github.com/33modeling/memory-review-engine/blob/0db1191d812c06ed7737795b50d6174d68a6a702/demo/index.html)
+  - [L9](https://github.com/33modeling/memory-review-engine/blob/0db1191d812c06ed7737795b50d6174d68a6a702/demo/index.html#L9) 스타일 적용 → [`demo/styles.css`](https://github.com/33modeling/memory-review-engine/blob/0db1191d812c06ed7737795b50d6174d68a6a702/demo/styles.css)
+  - [L67](https://github.com/33modeling/memory-review-engine/blob/0db1191d812c06ed7737795b50d6174d68a6a702/demo/index.html#L67) 불러옴 → [`demo/app.js`](https://github.com/33modeling/memory-review-engine/blob/0db1191d812c06ed7737795b50d6174d68a6a702/demo/app.js)
+- [`src/store.js`](https://github.com/33modeling/memory-review-engine/blob/0db1191d812c06ed7737795b50d6174d68a6a702/src/store.js)
+  - [L2](https://github.com/33modeling/memory-review-engine/blob/0db1191d812c06ed7737795b50d6174d68a6a702/src/store.js#L2) 가져옴 → [`src/fsrs.js`](https://github.com/33modeling/memory-review-engine/blob/0db1191d812c06ed7737795b50d6174d68a6a702/src/fsrs.js)
+- [`src/store.js:26`](https://github.com/33modeling/memory-review-engine/blob/0db1191d812c06ed7737795b50d6174d68a6a702/src/store.js#L26) · [`createReviewStore`](https://github.com/33modeling/memory-review-engine/blob/0db1191d812c06ed7737795b50d6174d68a6a702/src/store.js#L26)
+  - [L28](https://github.com/33modeling/memory-review-engine/blob/0db1191d812c06ed7737795b50d6174d68a6a702/src/store.js#L28) 호출식 → [`pickStorage`](https://github.com/33modeling/memory-review-engine/blob/0db1191d812c06ed7737795b50d6174d68a6a702/src/store.js#L11)
+  - [L30](https://github.com/33modeling/memory-review-engine/blob/0db1191d812c06ed7737795b50d6174d68a6a702/src/store.js#L30) 호출식 → [`load`](https://github.com/33modeling/memory-review-engine/blob/0db1191d812c06ed7737795b50d6174d68a6a702/src/store.js#L33)
+  - [L93](https://github.com/33modeling/memory-review-engine/blob/0db1191d812c06ed7737795b50d6174d68a6a702/src/store.js#L93) 호출식 → [`sync`](https://github.com/33modeling/memory-review-engine/blob/0db1191d812c06ed7737795b50d6174d68a6a702/src/store.js#L48)
 
 같이 읽을 테스트
 
-- [`test/store.test.js:3`](https://github.com/33modeling/memory-review-engine/blob/b112393b1bcc61421ef21b2eee71119602784358/test/store.test.js#L3) → [`src/store.js`](https://github.com/33modeling/memory-review-engine/blob/b112393b1bcc61421ef21b2eee71119602784358/src/store.js)
-- [`test/fsrs.test.js:7`](https://github.com/33modeling/memory-review-engine/blob/b112393b1bcc61421ef21b2eee71119602784358/test/fsrs.test.js#L7) → [`src/fsrs.js`](https://github.com/33modeling/memory-review-engine/blob/b112393b1bcc61421ef21b2eee71119602784358/src/fsrs.js)
+- [`test/store.test.js:3`](https://github.com/33modeling/memory-review-engine/blob/0db1191d812c06ed7737795b50d6174d68a6a702/test/store.test.js#L3) → [`src/store.js`](https://github.com/33modeling/memory-review-engine/blob/0db1191d812c06ed7737795b50d6174d68a6a702/src/store.js)
+- [`test/fsrs.test.js:7`](https://github.com/33modeling/memory-review-engine/blob/0db1191d812c06ed7737795b50d6174d68a6a702/test/fsrs.test.js#L7) → [`src/fsrs.js`](https://github.com/33modeling/memory-review-engine/blob/0db1191d812c06ed7737795b50d6174d68a6a702/src/fsrs.js)
 
 [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) · [AGENTS.md](./AGENTS.md)
 
